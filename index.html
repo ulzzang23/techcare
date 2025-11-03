@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCare - Laptop Hardware & Software Services</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+    <link rel="manifest" href="assets/img/site.webmanifest">
+    <link rel="shortcut icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <meta name="description" content="Professional laptop services: hardware repair, software troubleshooting, upgrades, and maintenance. Fast, reliable, and transparent pricing.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#eef2ff',
+                100: '#e0e7ff',
+                600: '#4f46e5',
+                700: '#4338ca',
+                900: '#0b1026'
+              }
+            },
+            fontFamily: {
+              sans: ['SF Pro Text', 'SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji']
+            }
+          }
+        }
+      }
+    </script>
+    
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+    <script>
+      (function() {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+<body class="font-sans antialiased bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-200">
+  <!-- Header -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/70 backdrop-blur-md border-b border-transparent dark:bg-slate-900/60 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-3">
+          <img src="assets/img/favicon-32x32.png" alt="TechCare" class="h-9 w-9 rounded-lg shadow-sm" />
+          <span class="text-lg font-semibold tracking-tight">TechCare</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#services" class="hover:text-brand-700 dark:hover:text-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">Services</a>
+          <a href="#about" class="hover:text-brand-700 dark:hover:text-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">About</a>
+          <a href="#locations" class="hover:text-brand-700 dark:hover:text-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">Locations</a>
+          <a href="#contact" class="hover:text-brand-700 dark:hover:text-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">Contact</a>
+        </nav>
+        <div class="hidden md:flex items-center gap-3">
+          <button id="themeToggle" type="button" class="inline-flex items-center justify-center h-10 w-10 rounded-md border border-slate-300/70 text-slate-700 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950" aria-label="Toggle theme">
+            <span class="dark:hidden" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m14.95 6.95-1.41-1.41M7.46 7.46 6.05 6.05m11.31 0-1.41 1.41M7.46 16.54 6.05 17.95"/></svg>
+            </span>
+            <span class="hidden dark:inline" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+          </button>
+          <a href="https://wa.link/vbygj4" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-gradient-to-r from-brand-600 to-brand-700 text-white font-semibold shadow-sm hover:shadow transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">
+            <span>Contact Now</span>
+          </a>
+        </div>
+        <button class="md:hidden inline-flex items-center justify-center p-2 rounded-md border border-slate-300 text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950" aria-label="Open Menu" onclick="document.getElementById('mobileNav').classList.toggle('hidden')">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileNav" class="md:hidden hidden border-t border-slate-200 bg-white dark:bg-slate-900 dark:border-white/10">
+      <nav class="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-3 text-sm">
+        <a href="#services" class="py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">Services</a>
+        <a href="#about" class="py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">About</a>
+        <a href="#locations" class="py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">Locations</a>
+        <a href="#contact" class="py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">Contact</a>
+        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-gradient-to-r from-brand-600 to-brand-700 text-white font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">Contact Now</a>
+        <button id="themeToggleMobile" type="button" class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">Toggle Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="relative pt-28 md:pt-32 overflow-hidden">
+      <div class="absolute inset-0 -z-10">
+        <div class="absolute -top-32 -right-24 h-80 w-80 rounded-full bg-gradient-to-br from-brand-600 to-brand-700 blur-3xl opacity-20 animate-pulse"></div>
+        <div class="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-gradient-to-tr from-brand-600 to-brand-700 blur-3xl opacity-20"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-50/70 to-white dark:from-slate-900 dark:to-slate-950"></div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="opacity-0 translate-y-6 transition-all duration-700 ease-out" data-reveal>
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight dark:text-white">
+              Laptop Hardware & Software Services
+            </h1>
+            <p class="mt-4 text-lg text-slate-600 dark:text-slate-300">
+              Fast diagnostics, reliable repairs, clean installations, and performance upgrades. We fix it right the first time.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="https://wa.link/vbygj4" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-gradient-to-r from-brand-600 to-brand-700 text-white font-semibold shadow hover:shadow-lg transition">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M20.52 3.48A11.76 11.76 0 0 0 12.02 0C5.4 0 .02 5.37.02 12c0 2.1.54 4.17 1.56 6.01L0 24l6.17-1.56A11.98 11.98 0 0 0 12.02 24c6.62 0 12-5.38 12-12 0-3.2-1.25-6.22-3.5-8.52zM12.02 22c-1.86 0-3.66-.5-5.23-1.45l-.38-.22-3.7.93.99-3.6-.25-.39A9.94 9.94 0 0 1 2.02 12C2.02 6.49 6.5 2 12.02 2c2.67 0 5.18 1.04 7.07 2.93A9.94 9.94 0 0 1 22.02 12c0 5.51-4.48 10-10 10zm5.5-7.26c-.3-.15-1.77-.88-2.04-.98-.27-.1-.47-.15-.66.15-.2.3-.76.98-.94 1.18-.17.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.8-1.68-2.1-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.66-1.59-.9-2.18-.24-.58-.48-.5-.66-.5-.17 0-.37 0-.57 0-.2 0-.52.07-.8.38-.27.3-1.05 1.02-1.05 2.5 0 1.48 1.08 2.9 1.23 3.1.15.2 2.12 3.24 5.13 4.55.72.31 1.28.49 1.72.63.72.23 1.38.2 1.9.12.58-.09 1.77-.72 2.02-1.41.25-.7.25-1.3.18-1.41-.07-.1-.27-.17-.57-.32z"/></svg>
+                <span>Contact Now</span>
+              </a>
+              <a href="#services" class="inline-flex items-center px-5 py-3 rounded-md border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">View Services</a>
+            </div>
+            <div class="mt-8 flex items-center gap-6 text-sm text-slate-600 dark:text-slate-300">
+              <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> Free Diagnostics</div>
+              <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> Warranty on Repairs</div>
+              <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> On-site Service</div>
+            </div>
+          </div>
+          <div class="relative opacity-0 translate-y-6 transition-all duration-700 ease-out delay-100" data-reveal>
+            <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-brand-600 to-brand-700 shadow-2xl dark:from-slate-800 dark:to-slate-700 overflow-hidden">
+              <picture>
+                <img src="assets/img/home.jpg" alt="Technician repairing a laptop on a workbench" class="w-full h-full object-cover" loading="eager" />
+              </picture>
+            </div>
+            <div class="absolute bottom-4 left-4 md:bottom-6 md:left-6 bg-white/80 backdrop-blur-md rounded-xl border border-slate-200/60 px-4 py-3 shadow-md dark:bg-slate-900/60 dark:border-white/10">
+              <div class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-brand-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v6l4 2"/></svg>
+                </span>
+                <span class="text-xs font-medium uppercase tracking-wide text-slate-600 dark:text-slate-300">Average turnaround</span>
+              </div>
+              <p class="mt-1 text-xl md:text-2xl font-bold text-slate-900 dark:text-white">24–72 hours</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands -->
+    <section id="brands" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-start justify-between gap-4 opacity-0 translate-y-6 transition-all duration-700 ease-out" data-reveal>
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Brands we service</h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-300">We handle leading laptop brands with genuine parts and expert care.</p>
+          </div>
+        </div>
+        <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+          <div class="p-6 rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur text-center hover:shadow-md transition dark:border-white/10 dark:bg-white/5 opacity-0 translate-y-6 transition-all duration-700 ease-out" data-reveal>
+            <img src="assets/img/brands/macbook.png" alt="Apple" class="mx-auto h-10 md:h-12 w-auto" />
+            <div class="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">MacBook</div>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur text-center hover:shadow-md transition dark:border-white/10 dark:bg-white/5 opacity-0 translate-y-6 transition-all duration-700 ease-out delay-75" data-reveal>
+            <img src="assets/img/brands/asus.png" alt="ASUS" class="mx-auto h-10 md:h-12 w-auto" />
+            <div class="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">ASUS</div>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur text-center hover:shadow-md transition dark:border-white/10 dark:bg-white/5 opacity-0 translate-y-6 transition-all duration-700 ease-out delay-150" data-reveal>
+            <img src="assets/img/brands/acer.png" alt="Acer" class="mx-auto h-10 md:h-12 w-auto" />
+            <div class="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">Acer</div>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur text-center hover:shadow-md transition dark:border-white/10 dark:bg-white/5 opacity-0 translate-y-6 transition-all duration-700 ease-out delay-200" data-reveal>
+            <img src="assets/img/brands/lenovo.png" alt="Lenovo" class="mx-auto h-10 md:h-12 w-auto" />
+            <div class="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">Lenovo</div>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur text-center hover:shadow-md transition dark:border-white/10 dark:bg-white/5 opacity-0 translate-y-6 transition-all duration-700 ease-out delay-300" data-reveal>
+            <img src="assets/img/brands/xiaomi.png" alt="Xiaomi" class="mx-auto h-10 md:h-12 w-auto" />
+            <div class="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">Xiaomi</div>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur text-center hover:shadow-md transition dark:border-white/10 dark:bg-white/5 opacity-0 translate-y-6 transition-all duration-700 ease-out delay-300" data-reveal>
+            <img src="assets/img/brands/samsung.png" alt="Samsung" class="mx-auto h-10 md:h-12 w-auto" />
+            <div class="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">Samsung</div>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur text-center hover:shadow-md transition dark:border-white/10 dark:bg-white/5 opacity-0 translate-y-6 transition-all duration-700 ease-out delay-500" data-reveal>
+            <img src="assets/img/brands/hp.png" alt="HP" class="mx-auto h-10 md:h-12 w-auto" />
+            <div class="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">HP</div>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur text-center hover:shadow-md transition dark:border-white/10 dark:bg-white/5 opacity-0 translate-y-6 transition-all duration-700 ease-out delay-700" data-reveal>
+            <img src="assets/img/brands/dell.png" alt="Dell" class="mx-auto h-10 md:h-12 w-auto" />
+            <div class="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">Dell</div>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur text-center hover:shadow-md transition dark:border-white/10 dark:bg-white/5 opacity-0 translate-y-6 transition-all duration-700 ease-out delay-150" data-reveal>
+            <img src="assets/img/brands/msi.png" alt="MSI" class="mx-auto h-10 md:h-12 w-auto" />
+            <div class="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">MSI</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OS Reinstallation: Services Provided -->
+    <section id="os-services" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl opacity-0 translate-y-6 transition-all duration-700 ease-out" data-reveal>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">OS Reinstallation Services</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300">Clean installs done right: data safety, drivers, activation, and performance tuning.</p>
+        </div>
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-300 opacity-0 translate-y-6 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <div class="flex items-center justify-between">
+              <div class="text-base font-semibold">Clean Install</div>
+              <span class="text-brand-600" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+              </span>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Fresh OS with latest updates, bloatware-free configuration.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-300 opacity-0 translate-y-6 delay-100 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <div class="flex items-center justify-between">
+              <div class="text-base font-semibold">Data Backup & Restore</div>
+              <span class="text-brand-600" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M12 8v8m-4-4h8"/></svg>
+              </span>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">User files protected and restored; optional cloud sync setup.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-300 opacity-0 translate-y-6 delay-200 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <div class="flex items-center justify-between">
+              <div class="text-base font-semibold">Drivers & Utilities</div>
+              <span class="text-brand-600" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+              </span>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Chipset, GPU, Wi‑Fi, and firmware updates configured properly.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-300 opacity-0 translate-y-6 delay-300 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <div class="flex items-center justify-between">
+              <div class="text-base font-semibold">Activation & Licensing</div>
+              <span class="text-brand-600" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M12 17l-3 3m3-3l3 3M12 3v14"/></svg>
+              </span>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Digital entitlement or key-based activation verified and applied.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-300 opacity-0 translate-y-6 delay-400 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <div class="flex items-center justify-between">
+              <div class="text-base font-semibold">Partitioning & Dual‑Boot</div>
+              <span class="text-brand-600" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M4 4h16v16H4zM12 4v16M4 12h16"/></svg>
+              </span>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Safe disk layout, optional dual‑boot with Windows, macOS, or Linux.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-300 opacity-0 translate-y-6 delay-500 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <div class="flex items-center justify-between">
+              <div class="text-base font-semibold">App Setup & Hardening</div>
+              <span class="text-brand-600" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M12 6v12m6-6H6"/></svg>
+              </span>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Essential apps, security, restore points, and power/perf tuning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OS Reinstallation: Problems Resolved -->
+    <section id="os-problems" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl opacity-0 translate-y-6 transition-all duration-700 ease-out" data-reveal>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Problems We Resolve</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300">If your system is slow, unstable, or infected—clean reinstallation fixes the root cause.</p>
+        </div>
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div class="p-5 rounded-xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out dark:bg-white/5 dark:border-white/10" data-reveal>
+            • Blue Screen (BSOD) and boot loops
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out delay-100 dark:bg-white/5 dark:border-white/10" data-reveal>
+            • Malware, ransomware, and adware infections
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out delay-200 dark:bg-white/5 dark:border-white/10" data-reveal>
+            • Slow performance, high CPU usage, and bloatware
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out delay-300 dark:bg-white/5 dark:border-white/10" data-reveal>
+            • Driver conflicts, devices not detected
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out delay-400 dark:bg-white/5 dark:border-white/10" data-reveal>
+            • Activation issues and update failures
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out delay-500 dark:bg-white/5 dark:border-white/10" data-reveal>
+            • Partition errors and corrupted system files
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OS Reinstallation: Available OS Variants -->
+    <section id="os-variants" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl opacity-0 translate-y-6 transition-all duration-700 ease-out" data-reveal>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Available OS Variants</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300">Choose the operating system that fits your work and device.</p>
+        </div>
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out dark:bg-white/5 dark:border-white/10" data-reveal>
+            <div class="text-base font-semibold">Windows</div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Windows 11 Pro/Home, Windows 10 LTSC/Pro/Home. Genuine activation supported.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out delay-100 dark:bg-white/5 dark:border-white/10" data-reveal>
+            <div class="text-base font-semibold">MacOS</div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Latest supported macOS for your Mac model, with firmware updates.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out delay-200 dark:bg-white/5 dark:border-white/10" data-reveal>
+            <div class="text-base font-semibold">Linux</div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Ubuntu, Arch Linux, Fedora, Manjaro, or your preferred distro with drivers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OS Reinstallation: Process -->
+    <section id="os-process" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl opacity-0 translate-y-6 transition-all duration-700 ease-out" data-reveal>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Reinstallation Process</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300">Transparent, safe, and fast—typically 24–72 hours depending on scope.</p>
+        </div>
+        <ol class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <li class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out dark:bg-white/5 dark:border-white/10" data-reveal>
+            <div class="text-sm font-semibold text-brand-600">01. Assessment</div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Check hardware, health, and OS licensing; confirm requirements.</p>
+          </li>
+          <li class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out delay-100 dark:bg-white/5 dark:border-white/10" data-reveal>
+            <div class="text-sm font-semibold text-brand-600">02. Backup</div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Backup user data and create restore points if applicable.</p>
+          </li>
+          <li class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out delay-200 dark:bg-white/5 dark:border-white/10" data-reveal>
+            <div class="text-sm font-semibold text-brand-600">03. Clean Install</div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Secure erase/partition, install OS, apply updates and activation.</p>
+          </li>
+          <li class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out delay-300 dark:bg-white/5 dark:border-white/10" data-reveal>
+            <div class="text-sm font-semibold text-brand-600">04. Restore & Tune</div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Restore data, install drivers/apps, performance and security tuning.</p>
+          </li>
+        </ol>
+        <div class="mt-8">
+          <a href="https://wa.link/vbygj4" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-gradient-to-r from-brand-600 to-brand-700 text-white font-semibold shadow hover:shadow-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">Book OS Reinstall</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl opacity-0 translate-y-6 transition-all duration-700 ease-out" data-reveal>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">What Clients Say</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300">Real feedback after clean OS reinstallation and setup.</p>
+        </div>
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <figure class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out dark:bg-white/5 dark:border-white/10" data-reveal>
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-full bg-gradient-to-br from-brand-600 to-brand-700 text-white flex items-center justify-center text-sm font-bold">AR</div>
+              <div>
+                <div class="font-semibold">Andi R.</div>
+                <div class="text-xs text-slate-600 dark:text-slate-400">Windows 11 Reinstall</div>
+              </div>
+            </div>
+            <div class="mt-3 text-amber-500" aria-hidden="true">★★★★★</div>
+            <blockquote class="mt-2 text-sm text-slate-700 dark:text-slate-200">Laptop jadi cepat lagi. Semua data aman dan driver lengkap. Recommended!</blockquote>
+          </figure>
+          <figure class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out delay-100 dark:bg-white/5 dark:border-white/10" data-reveal>
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-full bg-gradient-to-br from-brand-600 to-brand-700 text-white flex items-center justify-center text-sm font-bold">TS</div>
+              <div>
+                <div class="font-semibold">Tsafany</div>
+                <div class="text-xs text-slate-600 dark:text-slate-400">macOS Clean Install</div>
+              </div>
+            </div>
+            <div class="mt-3 text-amber-500" aria-hidden="true">★★★★★</div>
+            <blockquote class="mt-2 text-sm text-slate-700 dark:text-slate-200">Proses jelas, semua apps penting dipasang lagi. Mac terasa seperti baru.</blockquote>
+          </figure>
+          <figure class="p-6 rounded-2xl border border-slate-200/60 bg-white/70 backdrop-blur-sm opacity-0 translate-y-6 transition-all duration-700 ease-out delay-200 dark:bg-white/5 dark:border-white/10" data-reveal>
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-full bg-gradient-to-br from-brand-600 to-brand-700 text-white flex items-center justify-center text-sm font-bold">AI</div>
+              <div>
+                <div class="font-semibold">Agus Indihome</div>
+                <div class="text-xs text-slate-600 dark:text-slate-400">Linux Setup</div>
+              </div>
+            </div>
+            <div class="mt-3 text-amber-500" aria-hidden="true">★★★★★</div>
+            <blockquote class="mt-2 text-sm text-slate-700 dark:text-slate-200">Dual‑boot Windows + Arch Linux rapi, semua driver ke-detect. Mantap!</blockquote>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl opacity-0 translate-y-6 transition-all duration-700 ease-out" data-reveal>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Services</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300">Comprehensive solutions for laptops across all brands.</p>
+        </div>
+
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-300 opacity-0 translate-y-6 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <div class="h-10 w-10 rounded-md bg-indigo-100 text-indigo-700 grid place-items-center" aria-hidden="true">
+              <!-- CPU / Chip icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 4V2m6 2V2M9 22v-2m6 2v-2M4 9H2m2 6H2m20-6h-2m2 6h-2M7 8h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zm2 0v8m6-8v8"/>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">Hardware Repair</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Keyboard, screen, battery, motherboard, fan, and port repairs with genuine parts.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-300 opacity-0 translate-y-6 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <div class="h-10 w-10 rounded-md bg-emerald-100 text-emerald-700 grid place-items-center" aria-hidden="true">
+              <!-- Software / Code icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">Software Troubleshooting</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">OS reinstall, virus removal, driver issues, blue screens, system optimization.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-300 opacity-0 translate-y-6 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <div class="h-10 w-10 rounded-md bg-amber-100 text-amber-700 grid place-items-center" aria-hidden="true">
+              <!-- Upgrade / SSD-RAM icon (arrow up on chip) -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-6 h-6">
+                <rect x="5" y="6" width="14" height="10" rx="2"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v2m0 10v2M7 11l3-3 3 3m-3-3v6"/>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">Upgrades</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">SSD, RAM, thermal repaste, and battery upgrades for better performance.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-300 opacity-0 translate-y-6 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <div class="h-10 w-10 rounded-md bg-sky-100 text-sky-700 grid place-items-center" aria-hidden="true">
+              <!-- Cleaning / Fan icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-6 h-6">
+                <circle cx="12" cy="12" r="3"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3 5.6 18.4"/>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">Cleaning & Maintenance</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Deep cleaning, dust removal, fan service, and thermal management.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-300 opacity-0 translate-y-6 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <div class="h-10 w-10 rounded-md bg-fuchsia-100 text-fuchsia-700 grid place-items-center" aria-hidden="true">
+              <!-- Backup / Database icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-6 h-6">
+                <ellipse cx="12" cy="6" rx="6" ry="3"/>
+                <path d="M6 6v6c0 1.66 2.69 3 6 3s6-1.34 6-3V6"/>
+                <path d="M6 12v6c0 1.66 2.69 3 6 3s6-1.34 6-3v-6"/>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">Backup & Data Recovery</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Data migration, backup strategy, and recovery for accidental deletion.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-transform transition-shadow duration-300 opacity-0 translate-y-6 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <div class="h-10 w-10 rounded-md bg-slate-200 text-slate-800 grid place-items-center" aria-hidden="true">
+              <!-- Business / Briefcase icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 10a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7Zm8 3h2"/>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">Business Support</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">On-site IT support, asset maintenance, and SLA-based service plans.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 bg-slate-50 dark:bg-slate-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="opacity-0 translate-y-6 transition-all duration-700 ease-out" data-reveal>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">About Us</h2>
+          <p class="mt-4 text-slate-700 dark:text-slate-300">We are certified technicians with years of experience handling consumer and enterprise laptops. Our process emphasizes transparent diagnostics, clear pricing, and quality parts. Inspired by premium care services, we bring the same quality to your devices.</p>
+          <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-sm text-slate-700 dark:text-slate-300">
+            <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-brand-600"></span> Certified Technicians</li>
+            <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-brand-600"></span> Genuine Parts</li>
+            <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-brand-600"></span> Transparent Pricing</li>
+            <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-brand-600"></span> Quick Turnaround</li>
+          </ul>
+        </div>
+        <div class="relative opacity-0 translate-y-6 transition-all duration-700 ease-out delay-100" data-reveal>
+          <div class="aspect-[4/3] rounded-xl border border-slate-200 bg-white shadow-sm dark:bg-white/5 dark:border-white/10 overflow-hidden">
+            <picture>
+              <img src="assets/img/about.jpg" alt="Our repair lab and tools" class="w-full h-full object-cover" loading="lazy" />
+            </picture>
+          </div>
+          <div class="absolute -top-4 -right-4 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">4.9/5 Customer Rating</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Locations -->
+    <section id="locations" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl opacity-0 translate-y-6 transition-all duration-700 ease-out" data-reveal>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Service Locations</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300">Pick-up & on-site service coverage.</p>
+        </div>
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 opacity-0 translate-y-6 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <h3 class="font-semibold">Bandung</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Mon–Sun, 09:00–21:00</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 opacity-0 translate-y-6 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <h3 class="font-semibold">Banten</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Mon–Sat, 09:00–18:00</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200/60 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 opacity-0 translate-y-6 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <h3 class="font-semibold">Jakarta</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">By appointment</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 bg-slate-50 dark:bg-slate-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl opacity-0 translate-y-6 transition-all duration-700 ease-out" data-reveal>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Contact</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300">Reach us through your preferred channel.</p>
+        </div>
+        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <a href="https://wa.link/vbygj4" target="_blank" rel="noopener" class="p-6 rounded-2xl border border-slate-200/60 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 opacity-0 translate-y-6 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <span class="h-10 w-10 rounded-full bg-emerald-500 text-white grid place-items-center" aria-hidden="true">
+              <!-- WhatsApp logo -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+                <path d="M20.52 3.48A11.76 11.76 0 0 0 12.02 0C5.4 0 .02 5.37.02 12c0 2.1.54 4.17 1.56 6.01L0 24l6.17-1.56A11.98 11.98 0 0 0 12.02 24c6.62 0 12-5.38 12-12 0-3.2-1.25-6.22-3.5-8.52zM12.02 22c-1.86 0-3.66-.5-5.23-1.45l-.38-.22-3.7.93.99-3.6-.25-.39A9.94 9.94 0 0 1 2.02 12C2.02 6.49 6.5 2 12.02 2c2.67 0 5.18 1.04 7.07 2.93A9.94 9.94 0 0 1 22.02 12c0 5.51-4.48 10-10 10zm5.5-7.26c-.3-.15-1.77-.88-2.04-.98-.27-.1-.47-.15-.66.15-.2.3-.76.98-.94 1.18-.17.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.8-1.68-2.1-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.66-1.59-.9-2.18-.24-.58-.48-.5-.66-.5-.17 0-.37 0-.57 0-.2 0-.52.07-.8.38-.27.3-1.05 1.02-1.05 2.5 0 1.48 1.08 2.9 1.23 3.1.15.2 2.12 3.24 5.13 4.55.72.31 1.28.49 1.72.63.72.23 1.38.2 1.9.12.58-.09 1.77-.72 2.02-1.41.25-.7.25-1.3.18-1.41-.07-.1-.27-.17-.57-.32z"/>
+              </svg>
+            </span>
+            <div>
+              <div class="font-semibold">WhatsApp</div>
+              <div class="text-sm text-slate-600 dark:text-slate-300">+62 812-8786-7137</div>
+            </div>
+          </a>
+          <a href="https://www.instagram.com/kaiskuukzky/" target="_blank" rel="noopener" class="p-6 rounded-2xl border border-slate-200/60 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 opacity-0 translate-y-6 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <span class="h-10 w-10 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 text-white grid place-items-center" aria-hidden="true">
+              <!-- Instagram camera logo (simple) -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5">
+                <rect x="4" y="4" width="16" height="16" rx="4"/>
+                <circle cx="12" cy="12" r="3.5"/>
+                <circle cx="17" cy="7" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <div>
+              <div class="font-semibold">Instagram</div>
+              <div class="text-sm text-slate-600 dark:text-slate-300">@kaiskuukzky</div>
+            </div>
+          </a>
+          <a href="https://x.com/chillwhithkaii" target="_blank" rel="noopener" class="p-6 rounded-2xl border border-slate-200/60 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 opacity-0 translate-y-6 dark:bg-white/5 dark:border-white/10 dark:hover:bg-white/10" data-reveal>
+            <span class="h-10 w-10 rounded-full bg-black text-white grid place-items-center" aria-hidden="true">
+              <!-- X logo (stylized) -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4.5 h-4.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M21 3L3 21"/>
+              </svg>
+            </span>
+            <div>
+              <div class="font-semibold">X (Twitter)</div>
+              <div class="text-sm text-slate-600 dark:text-slate-300">@withkaii</div>
+            </div>
+          </a>
+        </div>
+        <div class="mt-10">
+          <a href="https://wa.link/vbygj4" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-gradient-to-r from-brand-600 to-brand-700 text-white font-semibold shadow hover:shadow-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950">Contact Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="border-t border-slate-200 py-8 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 opacity-0 translate-y-6 transition-all duration-700 ease-out" data-reveal>
+        <img src="assets/img/favicon-32x32.png" alt="TechCare" class="h-8 w-8 rounded-md shadow-sm" />
+        <span class="text-sm text-slate-600 dark:text-slate-300">© <span id="year"></span> TechCare. All rights reserved.</span>
+      </div>
+      <div class="text-sm text-slate-600 opacity-0 translate-y-6 transition-all duration-700 ease-out delay-100 dark:text-slate-300" data-reveal>Fast. Reliable. Transparent.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const header = document.querySelector('header');
+    const onScroll = () => {
+      if (window.scrollY > 4) {
+        header.classList.add('shadow-sm','border-slate-200','dark:border-white/10');
+      } else {
+        header.classList.remove('shadow-sm','border-slate-200','dark:border-white/10');
+      }
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('opacity-0','translate-y-6');
+          entry.target.classList.add('opacity-100','translate-y-0');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+    function setTheme(mode) {
+      const root = document.documentElement;
+      if (mode === 'dark') {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+      try { localStorage.setItem('theme', mode); } catch (e) {}
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      setTheme(isDark ? 'light' : 'dark');
+    }
+    const themeBtn = document.getElementById('themeToggle');
+    const themeBtnMobile = document.getElementById('themeToggleMobile');
+    if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+    if (themeBtnMobile) themeBtnMobile.addEventListener('click', toggleTheme);
+  </script>
+</body>
+</html>
